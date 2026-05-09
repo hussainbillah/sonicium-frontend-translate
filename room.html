@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation Room - Sonicium</title>
+    <link rel="stylesheet" href="css/room.css">
+</head>
+<body>
+    <div class="room-container">
+        <header class="room-header">
+            <div class="logo">🌐 Sonicium</div>
+            <div class="room-info">
+                <span id="roomCode">Room: LOADING...</span>
+                <span id="participants">0 participants</span>
+            </div>
+            <button class="btn-leave" id="leaveBtn">Leave</button>
+        </header>
+
+        <main class="room-main">
+            <div class="video-grid" id="videoGrid">
+                <div class="video-card local">
+                    <video id="localVideo" autoplay muted></video>
+                    <div class="video-info">
+                        <span class="name">You</span>
+                        <span class="language" id="yourLanguage">English</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transcript-panel" id="transcriptPanel">
+                <h3>Live Transcript</h3>
+                <div class="transcript-content" id="transcriptContent">
+                    <p class="transcript-empty">Transcript will appear here...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="room-controls">
+            <div class="control-group">
+                <button class="control-btn" id="micBtn">
+                    <span class="icon">🎤</span>
+                    <span>Mic</span>
+                </button>
+                <button class="control-btn" id="cameraBtn">
+                    <span class="icon">📹</span>
+                    <span>Camera</span>
+                </button>
+                <button class="control-btn" id="screenBtn">
+                    <span class="icon">🖥️</span>
+                    <span>Share</span>
+                </button>
+                <button class="control-btn" id="recordBtn">
+                    <span class="icon">⏺️</span>
+                    <span>Record</span>
+                </button>
+            </div>
+            <div class="language-selector">
+                <label>Your Language:</label>
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="bn">বাংলা</option>
+                    <option value="zh">中文</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="ar">العربية</option>
+                    <option value="ru">Русский</option>
+                </select>
+            </div>
+        </footer>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="js/room.js"></script>
+</body>
+</html>
